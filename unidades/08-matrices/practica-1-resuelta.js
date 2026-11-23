@@ -251,6 +251,87 @@ const maxPosition = (vector) => {
   return position
 }
 
+/**
+ * Devuelve los motores con minAlarms alarmas o más. Primero cuenta y después
+ * copia.
+ * @param {number[]} alarms - Alarmas de cada motor
+ * @param {number} minAlarms - Mínimo de alarmas para intervenir un motor
+ * @returns {number[]} Índice de cada motor a intervenir
+ */
+const getMotorsToRepair = (alarms, minAlarms) => {
+  let count = 0
+
+  for (let i = 0; i < alarms.length; i++) {
+    if (alarms[i] >= minAlarms) {
+      count++
+    }
+  }
+
+  const motors = new Array(count)
+  let k = 0
+
+  for (let i = 0; i < alarms.length; i++) {
+    if (alarms[i] >= minAlarms) {
+      motors[k] = i
+      k++
+    }
+  }
+
+  return motors.slice()
+}
+
+// ----------------------------------------------------------------------------
+// Mostrar: reciben datos ya calculados, los imprimen y no devuelven nada
+// ----------------------------------------------------------------------------
+
+/**
+ * Muestra un valor por nombre (motor o día), con los decimales pedidos.
+ * @param {string} title - Título del listado
+ * @param {string[]} names - Nombre de cada elemento
+ * @param {number[]} values - Un valor por nombre
+ * @param {number} decimals - Cantidad de decimales
+ */
+const printByName = (title, names, values, decimals) => {
+  console.log(title)
+  for (let i = 0; i < names.length; i++) {
+    console.log(`  ${names[i]}: ${values[i].toFixed(decimals)}`)
+  }
+}
+
+/**
+ * Muestra el promedio de cada motor junto a su límite.
+ * @param {number[]} averages - Promedio de cada motor (mm/s)
+ * @param {string[]} motors - Nombre de cada motor
+ * @param {number[]} limits - Límite de cada motor (mm/s)
+ */
+const printMotorAverages = (averages, motors, limits) => {
+  console.log('\nPromedio por motor (mm/s):')
+  for (let i = 0; i < motors.length; i++) {
+    console.log(`  ${motors[i]}: ${averages[i].toFixed(1)}  (límite ${limits[i]})`)
+  }
+}
+
+/**
+ * Muestra los motores a intervenir, o «Ninguno» si no hay.
+ * @param {number[]} toRepair - Índice de cada motor a intervenir
+ * @param {string[]} motors - Nombre de cada motor
+ * @param {number[]} alarms - Alarmas de cada motor
+ * @param {number[]} averages - Promedio de cada motor (mm/s)
+ * @param {number} minAlarms - Mínimo de alarmas, para el título
+ */
+const printMotorsToRepair = (toRepair, motors, alarms, averages, minAlarms) => {
+  let motor = 0
+
+  console.log(`Motores a intervenir (${minAlarms} o más alarmas):`)
+  if (toRepair.length === 0) {
+    console.log('  Ninguno')
+  }
+  for (let k = 0; k < toRepair.length; k++) {
+    motor = toRepair[k]
+    console.log(`  ${motors[motor]}: ${alarms[motor]} alarmas, promedio ${averages[motor].toFixed(1)} mm/s`)
+  }
+}
+
 // ----------------------------------------------------------------------------
 // Programa principal
 // ----------------------------------------------------------------------------
@@ -272,24 +353,15 @@ console.table(VIB)
 const AVG_MOTOR = rowAverages(VIB)
 const AVG_DAY = colAverages(VIB)
 
-console.log('\nPromedio por motor (mm/s):')
-for (let i = 0; i < MOTORS.length; i++) {
-  console.log(`  ${MOTORS[i]}: ${AVG_MOTOR[i].toFixed(1)}  (límite ${LIMIT[i]})`)
-}
-console.log('Promedio por día (mm/s):')
-for (let j = 0; j < DAYS.length; j++) {
-  console.log(`  ${DAYS[j]}: ${AVG_DAY[j].toFixed(1)}`)
-}
+printMotorAverages(AVG_MOTOR, MOTORS, LIMIT)
+printByName('Promedio por día (mm/s):', DAYS, AVG_DAY, 1)
 
 const STATE = getStateMatrix(VIB, LIMIT)
 const ALARMS = countPerRow(STATE, 'ALARMA')
 
 console.log('\nEstado de cada medición:')
 console.table(STATE)
-console.log('Alarmas por motor:')
-for (let i = 0; i < MOTORS.length; i++) {
-  console.log(`  ${MOTORS[i]}: ${ALARMS[i]}`)
-}
+printByName('Alarmas por motor:', MOTORS, ALARMS, 0)
 console.log(`Total de alarmas en la semana: ${sumAll(ALARMS)}`)
 
 const worst = findMaxRelative(VIB, LIMIT)
@@ -299,17 +371,8 @@ console.log(`\nMayor vibración relativa: ${MOTORS[worst[1]]} el ${DAYS[worst[2]
 
 const ALARMS_DAY = countPerCol(STATE, 'ALARMA')
 const worstDay = maxPosition(ALARMS_DAY)
-let toRepair = 0
+const TO_REPAIR = getMotorsToRepair(ALARMS, MIN_ALARMS)
 
 console.log('\n─── Reporte de mantenimiento ───')
-console.log(`Motores a intervenir (${MIN_ALARMS} o más alarmas):`)
-for (let i = 0; i < MOTORS.length; i++) {
-  if (ALARMS[i] >= MIN_ALARMS) {
-    console.log(`  ${MOTORS[i]}: ${ALARMS[i]} alarmas, promedio ${AVG_MOTOR[i].toFixed(1)} mm/s`)
-    toRepair++
-  }
-}
-if (toRepair === 0) {
-  console.log('  Ninguno')
-}
+printMotorsToRepair(TO_REPAIR, MOTORS, ALARMS, AVG_MOTOR, MIN_ALARMS)
 console.log(`Día más crítico: ${DAYS[worstDay]} (${ALARMS_DAY[worstDay]} alarmas)`)

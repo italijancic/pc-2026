@@ -230,6 +230,21 @@ TP, soluciones de referencia y exámenes. Son las mismas con las que se corrige.
 - `camelCase` para variables y funciones, `PascalCase` para clases, `UPPER_SNAKE_CASE` para constantes
 - Nombres descriptivos: `studentAge`, nunca `x`
 - Código modular: funciones cortas, con parámetros y valor de retorno. No todo en el main.
+- **Ningún bucle suelto en el programa principal** (desde la unidad 07). Una función **calcula
+  y devuelve**, o **recibe y muestra**, nunca las dos cosas:
+  - `get…` / `count…` / `is…` calculan y devuelven.
+  - `print…` reciben datos **ya calculados**, los imprimen y no devuelven nada: no cuentan ni
+    deciden. Es la única excepción a «toda función devuelve un valor».
+
+  ```js
+  const JUMPS = getSuddenJumps(VAR, MAX_STEP)   // calcula y devuelve
+  printSuddenJumps(JUMPS, VAR, ZONES)           // sólo muestra
+  ```
+
+  El principal queda como una secuencia de pasos: calcular, mostrar. No aplica a los ejemplos
+  donde el bucle es el tema (recorrer, inicializar, la trampa de `.slice()`) ni a las unidades
+  anteriores a funciones. Regla decidida el 02-12-2026: hasta entonces el material tenía `for`
+  de impresión en el principal y una `printGusts` que decidía e imprimía.
 - Devolver `.slice()` al retornar un vector desde una función (desacoplamiento por referencia)
 - **Las variables de dato de un bucle se declaran con `let` ANTES del bucle, no con `const`
   adentro.** Técnicamente `const` adentro es correcto —cada vuelta crea una ligadura nueva—

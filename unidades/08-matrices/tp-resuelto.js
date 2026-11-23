@@ -254,6 +254,23 @@ const findVectorMax = (vector) => {
 }
 
 // ---------------------------------------------------------------------------
+// Mostrar: reciben datos ya calculados, los imprimen y no devuelven nada
+// ---------------------------------------------------------------------------
+
+/**
+ * Muestra un consumo por nombre (máquina o día).
+ * @param {string} title - Título del listado
+ * @param {string[]} names - Nombre de cada elemento
+ * @param {number[]} values - Consumo de cada elemento (kWh)
+ */
+const printByName = (title, names, values) => {
+  console.log(title)
+  for (let i = 0; i < names.length; i++) {
+    console.log(`  ${names[i]}: ${values[i]} kWh`)
+  }
+}
+
+// ---------------------------------------------------------------------------
 // Programa principal
 // ---------------------------------------------------------------------------
 
@@ -287,14 +304,8 @@ console.log(`Menor consumo: ${min[0]} kWh (${MACHINES[min[1]]}, ${DAYS[min[2]]})
 console.log('\n--- Problema 4: Consumo por máquina y por día ---')
 const byMachine = rowSums(consumption)
 const byDay = colSums(consumption)
-console.log('Por máquina:')
-for (let i = 0; i < byMachine.length; i++) {
-  console.log(`  ${MACHINES[i]}: ${byMachine[i]} kWh`)
-}
-console.log('Por día:')
-for (let j = 0; j < byDay.length; j++) {
-  console.log(`  ${DAYS[j]}: ${byDay[j]} kWh`)
-}
+printByName('Por máquina:', MACHINES, byMachine)
+printByName('Por día:', DAYS, byDay)
 
 console.log('\n--- Problema 5: Picos de consumo ---')
 const peaks = countAbove(consumption, PEAK_LIMIT)

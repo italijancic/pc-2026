@@ -184,17 +184,41 @@ const countGusts = (speeds) => {
 }
 
 /**
- * Imprime cada ráfaga con su hora y su cambio de velocidad.
+ * Devuelve las horas en que hubo ráfaga. Primero cuenta y después copia.
  * @param {number[]} speeds - Velocidades del viento por hora (m/s)
+ * @returns {number[]} Hora de cada ráfaga
  */
-const printGusts = (speeds) => {
+const getGusts = (speeds) => {
+  const gusts = new Array(countGusts(speeds))
   let change = 0
+  let k = 0
 
   for (let i = 1; i < speeds.length; i++) {
     change = speeds[i] - speeds[i - 1]
     if (change > GUST_LIMIT || change < -GUST_LIMIT) {
-      console.log(`  Hora ${i}: ${speeds[i - 1]} → ${speeds[i]} m/s (${change > 0 ? '+' : ''}${change})`)
+      gusts[k] = i
+      k++
     }
+  }
+
+  return gusts.slice()
+}
+
+/**
+ * Muestra cada ráfaga con su hora y su cambio de velocidad. Sólo muestra: las
+ * ráfagas ya vienen calculadas.
+ * @param {number[]} gusts - Hora de cada ráfaga
+ * @param {number[]} speeds - Velocidades del viento por hora (m/s)
+ */
+const printGusts = (gusts, speeds) => {
+  let hour = 0
+  let change = 0
+
+  console.log(`\nRáfagas detectadas: ${gusts.length}`)
+  for (let k = 0; k < gusts.length; k++) {
+    hour = gusts[k]
+    change = speeds[hour] - speeds[hour - 1]
+    console.log(`  Hora ${hour}: ${speeds[hour - 1]} → ${speeds[hour]} m/s (${change > 0 ? '+' : ''}${change})`)
   }
 }
 
@@ -267,8 +291,8 @@ console.log(`  PARCIAL: ${countState(C, 'PARCIAL')}`)
 console.log(`  NOMINAL: ${countState(C, 'NOMINAL')}`)
 console.log(`  CORTE:   ${countState(C, 'CORTE')}`)
 
-console.log(`\nRáfagas detectadas: ${countGusts(V)}`)
-printGusts(V)
+const GUSTS = getGusts(V)
+printGusts(GUSTS, V)
 
 const firstCut = firstHourIn(C, 'CORTE')
 const peak = peakHour(P)
