@@ -18,8 +18,8 @@
 | 05-11-2026 | — | **1er Examen Parcial** | ✅ |
 | 12-11-2026 | [08](./unidades/08-matrices) | Matrices (arrays bidimensionales) | ✅ |
 | 19-11-2026 | [08](./unidades/08-matrices/practica-1.pdf) | Práctica integradora de matrices: vibración de motores | ✅ |
-| 26-11-2026 | — | **2do Examen Parcial** (matrices) | ⬜ |
-| a definir | — | Recuperatorio | ⬜ |
+| 26-11-2026 | — | **2do Examen Parcial** (matrices) | ✅ |
+| 09-12-2026 | — | **Recuperatorio** (miércoles, 19:30 h) | ⬜ |
 
 **Referencia de estado:** ⬜ pendiente · 🟡 en preparación · ✅ dictada y publicada
 
@@ -38,7 +38,8 @@
 
 > 📌 **El 2do parcial es el jueves 26-11** y evalúa **sólo matrices** (unidad 08).
 > El 19-11 es la práctica integradora de matrices. Las unidades 09 (operaciones matriciales) y 10
-> (integrador) no se dictan antes del parcial. La fecha del recuperatorio está a definir.
+> (integrador) no se dictan antes del parcial. El **recuperatorio es el miércoles 09-12 a las
+> 19:30 h**.
 
 > ⚠️ Las fechas de **parciales y recuperatorio** son tentativas: ajustar según calendario
 > académico y feriados. Las fechas de clase son los jueves consecutivos desde el inicio de
